@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Midnight Indigo — light mode */
+  --color-bg: #f7f7fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef0fa;
+  --color-ink: #14162b;
+  --color-ink-soft: #4a4d68;
+  --color-accent: #6d5bf0;
+  --color-accent-2: #0891a8;
+  --color-border: #e3e4f2;
+}
+
+.dark {
+  /* Midnight Indigo — dark mode */
+  --color-bg: #0f1120;
+  --color-surface: #171a2e;
+  --color-surface-alt: #1d2138;
+  --color-ink: #e8e9f3;
+  --color-ink-soft: #a3a6c2;
+  --color-accent: #7c6cf6;
+  --color-accent-2: #22d3ee;
+  --color-border: #262a45;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Navbar height offset so anchored sections aren't hidden under the fixed nav */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
